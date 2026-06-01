@@ -1,0 +1,331 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IK Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#0d0f14;--bgc:#161a22;--bgc2:#1c2130;--bgc3:#1f2535;
+  --bd:rgba(255,255,255,0.07);--bdh:rgba(255,255,255,0.14);
+  --t1:#e8eaf0;--t2:#7a8599;--t3:#4a5568;
+  --acc:#4f8ef7;--rsm:8px;--rmd:12px;--rlg:16px;--rxl:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.6;overflow-x:hidden}
+.bg-fx{position:fixed;inset:0;background:radial-gradient(ellipse 600px 400px at 10% 20%,rgba(79,142,247,.04),transparent 70%),radial-gradient(ellipse 400px 300px at 90% 80%,rgba(124,99,240,.04),transparent 70%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:20px 16px 56px}
+.hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--bd)}
+.hdr-l{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;min-width:40px;background:linear-gradient(135deg,#4f8ef7,#7c63f0);border-radius:var(--rmd);display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;box-shadow:0 4px 12px rgba(79,142,247,.3)}
+.hdr-t{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.hdr-s{font-size:11px;color:var(--t2);margin-top:1px}
+.badge{display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(79,142,247,.08);border:1px solid rgba(79,142,247,.2);border-radius:999px;font-size:11px;color:#7ab4fa;white-space:nowrap}
+.dot{width:6px;height:6px;min-width:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.6)}
+.sec{font-size:10px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--t3);margin-bottom:12px;margin-top:4px}
+.kpi-g{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.kpi{background:var(--bgc);border:1px solid var(--bd);border-radius:var(--rlg);padding:16px 16px 14px;position:relative;overflow:hidden;transition:border-color .2s,transform .15s,box-shadow .2s;cursor:default}
+.kpi:hover{border-color:var(--bdh);transform:translateY(-2px);box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ka);border-radius:var(--rlg) var(--rlg) 0 0}
+.kpi .ico{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:var(--rsm);display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--ib);color:var(--ic)}
+.kpi-lbl{font-size:10px;color:var(--t2);letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase;font-weight:500;padding-right:42px}
+.kpi-val{font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1}
+.kpi-sub{font-size:10px;color:var(--t3);margin-top:5px}
+.pf-g{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:28px}
+.pc{border-radius:var(--rmd);padding:13px;border:1px solid transparent;position:relative;overflow:hidden;transition:transform .15s,box-shadow .2s;cursor:default}
+.pc:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.pbadge{position:absolute;top:9px;right:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:rgba(255,255,255,.9)}
+.plbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;opacity:.8}
+.pscore{font-size:13px;font-weight:700;margin-bottom:2px;line-height:1.2}
+.pcnt{font-size:26px;font-weight:800;line-height:1;margin-top:2px}
+.psub{font-size:9px;margin-top:3px;opacity:.65}
+.pbar-w{height:3px;border-radius:2px;margin-top:8px;background:rgba(255,255,255,.2)}
+.pbar-f{height:3px;border-radius:2px;background:rgba(255,255,255,.65)}
+.p5{background:linear-gradient(135deg,#166534,#15803d);border-color:rgba(34,197,94,.25);color:#dcfce7}
+.p4{background:linear-gradient(135deg,#1e3a8a,#1d4ed8);border-color:rgba(59,130,246,.25);color:#dbeafe}
+.p3{background:linear-gradient(135deg,#0f4f4a,#0d9488);border-color:rgba(20,184,166,.25);color:#ccfbf1}
+.p2{background:linear-gradient(135deg,#713f12,#a16207);border-color:rgba(234,179,8,.25);color:#fef9c3}
+.p1{background:linear-gradient(135deg,#7c2d12,#c2410c);border-color:rgba(249,115,22,.25);color:#ffedd5}
+.fb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.fb label{font-size:11px;color:var(--t2);white-space:nowrap}
+.sw{display:flex;align-items:center;gap:6px;background:var(--bgc2);border:1px solid var(--bd);border-radius:var(--rsm);padding:0 10px;transition:border-color .2s}
+.sw:focus-within{border-color:rgba(79,142,247,.4)}
+.sw i{color:var(--t3);font-size:14px;flex-shrink:0}
+.sw input{background:none;border:none;outline:none;color:var(--t1);font-size:12px;padding:7px 0;width:130px}
+.sw input::placeholder{color:var(--t3)}
+select.fs{background:var(--bgc2);border:1px solid var(--bd);border-radius:var(--rsm);color:var(--t1);font-size:12px;padding:6px 8px;outline:none;cursor:pointer;transition:border-color .2s}
+select.fs:focus{border-color:rgba(79,142,247,.4)}
+.btn-r{background:none;border:1px solid var(--bd);border-radius:var(--rsm);color:var(--t2);font-size:11px;padding:6px 11px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:border-color .2s,color .2s;white-space:nowrap}
+.btn-r:hover{border-color:var(--bdh);color:var(--t1)}
+.tw{background:var(--bgc);border:1px solid var(--bd);border-radius:var(--rlg);overflow:hidden}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rc{font-size:11px;color:var(--t3);padding:10px 16px 0}
+.rc span{color:var(--acc);font-weight:600}
+table{width:100%;border-collapse:collapse;min-width:700px}
+thead tr{background:var(--bgc2);border-bottom:1px solid var(--bd)}
+th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.7px;color:var(--t3);padding:10px 13px;text-align:left;white-space:nowrap;cursor:pointer;user-select:none;transition:color .15s}
+th:hover{color:var(--t2)}
+th.sorted{color:var(--acc)}
+tbody tr{border-bottom:1px solid var(--bd);transition:background .12s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bgc2)}
+td{padding:9px 13px;font-size:12px;color:var(--t1);white-space:nowrap}
+.av{width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;margin-right:7px;vertical-align:middle}
+.nc{display:flex;align-items:center}
+.db{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:500}
+.pd{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;font-size:11px;font-weight:800}
+.s5{background:rgba(34,197,94,.15);color:#4ade80}
+.s4{background:rgba(59,130,246,.15);color:#60a5fa}
+.s3{background:rgba(20,184,166,.15);color:#2dd4bf}
+.s2{background:rgba(234,179,8,.15);color:#facc15}
+.s1{background:rgba(249,115,22,.15);color:#fb923c}
+.nd{text-align:center;padding:36px;color:var(--t3);font-size:12px}
+.nd i{font-size:28px;display:block;margin-bottom:8px}
+@media(max-width:1024px){.kpi-g{grid-template-columns:repeat(3,1fr)}.pf-g{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:720px){.kpi-g{grid-template-columns:repeat(2,1fr)}.pf-g{grid-template-columns:repeat(3,1fr)}.hdr-t{font-size:15px}}
+@media(max-width:480px){
+  .kpi-g{grid-template-columns:repeat(2,1fr);gap:8px}
+  .pf-g{grid-template-columns:repeat(3,1fr);gap:8px}
+  .kpi-val{font-size:22px}
+  .pcnt{font-size:20px}
+  .fb{gap:6px}
+  .sw input{width:100px}
+  .wrap{padding:14px 10px 48px}
+}
+@media(max-width:360px){.kpi-g{grid-template-columns:1fr}.pf-g{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="wrap">
+<div class="hdr">
+  <div class="hdr-l">
+    <div class="logo"><i class="ti ti-building-community"></i></div>
+    <div>
+      <div class="hdr-t">&#304;nsan Kaynaklar&#305; Paneli</div>
+      <div class="hdr-s">&#199;al&#305;&#351;an Y&#246;netim Sistemi &mdash; Sayfa1</div>
+    </div>
+  </div>
+  <div class="badge"><div class="dot"></div><span>Son g&#252;ncelleme: 25.05.2026 22:52</span></div>
+</div>
+<div class="sec">&#214;zet G&#246;stergeler</div>
+<div class="kpi-g">
+  <div class="kpi" style="--ka:linear-gradient(90deg,#4f8ef7,#7c63f0);--ib:rgba(79,142,247,.12);--ic:#4f8ef7">
+    <div class="ico"><i class="ti ti-users" aria-hidden="true"></i></div>
+    <div class="kpi-lbl">Toplam &#199;al&#305;&#351;an</div>
+    <div class="kpi-val">30</div>
+    <div class="kpi-sub">Aktif personel</div>
+  </div>
+  <div class="kpi" style="--ka:linear-gradient(90deg,#22c55e,#16a34a);--ib:rgba(34,197,94,.12);--ic:#22c55e">
+    <div class="ico"><i class="ti ti-award" aria-hidden="true"></i></div>
+    <div class="kpi-lbl">10 Y&#305;l &#220;st&#252;</div>
+    <div class="kpi-val">7</div>
+    <div class="kpi-sub">%23 k&#305;demli &#231;al&#305;&#351;an</div>
+  </div>
+  <div class="kpi" style="--ka:linear-gradient(90deg,#14b8a6,#0891b2);--ib:rgba(20,184,166,.12);--ic:#14b8a6">
+    <div class="ico"><i class="ti ti-plant" aria-hidden="true"></i></div>
+    <div class="kpi-lbl">10 Y&#305;l Alt&#305;</div>
+    <div class="kpi-val">23</div>
+    <div class="kpi-sub">%77 yeni &#231;al&#305;&#351;an</div>
+  </div>
+  <div class="kpi" style="--ka:linear-gradient(90deg,#eab308,#d97706);--ib:rgba(234,179,8,.12);--ic:#eab308">
+    <div class="ico"><i class="ti ti-user-star" aria-hidden="true"></i></div>
+    <div class="kpi-lbl">65 Ya&#351; &#220;st&#252;</div>
+    <div class="kpi-val">16</div>
+    <div class="kpi-sub">Emeklili&#287;e yak&#305;n</div>
+  </div>
+  <div class="kpi" style="--ka:linear-gradient(90deg,#ec4899,#db2777);--ib:rgba(236,72,153,.12);--ic:#ec4899">
+    <div class="ico"><i class="ti ti-calendar-stats" aria-hidden="true"></i></div>
+    <div class="kpi-lbl">Ya&#351; Ortalamas&#305;</div>
+    <div class="kpi-val">67,3</div>
+    <div class="kpi-sub">Ortalama ya&#351; (y&#305;l)</div>
+  </div>
+</div>
+<div class="sec">Performans Da&#287;&#305;l&#305;m&#305; (1=Yetersiz &rarr; 5=M&#252;kemmel)</div>
+<div class="pf-g">
+  <div class="pc p5">
+    <div class="pbadge">5</div>
+    <div class="plbl">Skor 5</div>
+    <div class="pscore">M&#252;kemmel</div>
+    <div class="pcnt">15</div>
+    <div class="psub">%50 &bull; 15 &#231;al&#305;&#351;an</div>
+    <div class="pbar-w"><div class="pbar-f" style="width:50%"></div></div>
+  </div>
+  <div class="pc p4">
+    <div class="pbadge">4</div>
+    <div class="plbl">Skor 4</div>
+    <div class="pscore">&#304;yi</div>
+    <div class="pcnt">14</div>
+    <div class="psub">%47 &bull; 14 &#231;al&#305;&#351;an</div>
+    <div class="pbar-w"><div class="pbar-f" style="width:47%"></div></div>
+  </div>
+  <div class="pc p3">
+    <div class="pbadge">3</div>
+    <div class="plbl">Skor 3</div>
+    <div class="pscore">Orta</div>
+    <div class="pcnt">1</div>
+    <div class="psub">%3 &bull; 1 &#231;al&#305;&#351;an</div>
+    <div class="pbar-w"><div class="pbar-f" style="width:3%"></div></div>
+  </div>
+  <div class="pc p2">
+    <div class="pbadge">2</div>
+    <div class="plbl">Skor 2</div>
+    <div class="pscore">Geli&#351;meli</div>
+    <div class="pcnt">0</div>
+    <div class="psub">%0 &bull; 0 &#231;al&#305;&#351;an</div>
+    <div class="pbar-w"><div class="pbar-f" style="width:0%"></div></div>
+  </div>
+  <div class="pc p1">
+    <div class="pbadge">1</div>
+    <div class="plbl">Skor 1</div>
+    <div class="pscore">Yetersiz</div>
+    <div class="pcnt">0</div>
+    <div class="psub">%0 &bull; 0 &#231;al&#305;&#351;an</div>
+    <div class="pbar-w"><div class="pbar-f" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="sec">&#199;al&#305;&#351;an Listesi</div>
+<div class="fb">
+  <label>Filtrele:</label>
+  <div class="sw"><i class="ti ti-hash"></i><input type="text" id="idSrc" placeholder="ID ara..." oninput="ft()"></div>
+  <div class="sw"><i class="ti ti-search"></i><input type="text" id="nmSrc" placeholder="&#304;sim ara..." oninput="ft()"></div>
+  <select class="fs" id="dpFlt" onchange="ft()"><option value="">T&#252;m Departmanlar</option></select>
+  <select class="fs" id="scFlt" onchange="ft()">
+    <option value="">T&#252;m Skorlar</option>
+    <option value="5">Skor 5 &mdash; M&#252;kemmel</option>
+    <option value="4">Skor 4 &mdash; &#304;yi</option>
+    <option value="3">Skor 3 &mdash; Orta</option>
+    <option value="2">Skor 2 &mdash; Geli&#351;meli</option>
+    <option value="1">Skor 1 &mdash; Yetersiz</option>
+  </select>
+  <button class="btn-r" onclick="rst()"><i class="ti ti-refresh"></i> S&#305;f&#305;rla</button>
+</div>
+<div class="tw">
+  <div class="rc" id="rCnt"></div>
+  <div class="tscroll">
+  <table>
+    <thead><tr>
+      <th onclick="st('id')">ID</th>
+      <th onclick="st('name')">&#304;sim</th>
+      <th onclick="st('dept')">Departman</th>
+      <th onclick="st('title')">Unvan</th>
+      <th onclick="st('birth')">Do&#287;um Tarihi</th>
+      <th onclick="st('start')">&#304;&#351;e Giri&#351;</th>
+      <th onclick="st('age')">Ya&#351;</th>
+      <th onclick="st('tenure')">K&#305;dem</th>
+      <th onclick="st('score')">Perf.</th>
+    </tr></thead>
+    <tbody id="tBody"></tbody>
+  </table>
+  </div>
+</div>
+</div>
+<script>
+const AVC=[{bg:'rgba(79,142,247,.2)',c:'#7ab4fa'},{bg:'rgba(124,99,240,.2)',c:'#b39af5'},{bg:'rgba(34,197,94,.2)',c:'#4ade80'},{bg:'rgba(20,184,166,.2)',c:'#2dd4bf'},{bg:'rgba(234,179,8,.2)',c:'#facc15'},{bg:'rgba(249,115,22,.2)',c:'#fb923c'},{bg:'rgba(236,72,153,.2)',c:'#f472b6'}];
+const DC={'default':{bg:'rgba(148,163,184,.15)',c:'#94a3b8'}};
+const RAW=[
+  [1,"Eric Clapton","Yönetim Kurulu","Genel Müdür","30.03.1945","01.01.2015",81,11,5],
+  [2,"David Gilmour","Yönetim Kurulu","Genel Müdür Yrd.","06.03.1946","15.04.2015",80,11,5],
+  [3,"Jimmy Page","Ar-Ge (Classic)","Hard Rock","09.01.1944","01.08.2015",82,11,5],
+  [4,"Jeff Beck","Ar-Ge (Classic)","Jazz Fusion","24.06.1944","10.12.2015",82,10,4],
+  [5,"Ritchie Blackmore","Üretim (Heavy)","Hard Rock","14.04.1945","22.03.2016",81,10,5],
+  [6,"Tony Iommi","Üretim (Heavy)","Heavy Metal","19.02.1948","05.07.2016",78,10,4],
+  [7,"Carlos Santana","Pazarlama & Satış","Latin Rock","20.07.1947","11.11.2016",79,10,4],
+  [8,"Brian May","Ar-Ge (Classic)","Glam Rock","19.07.1947","03.02.2017",79,9,5],
+  [9,"Mark Knopfler","Pazarlama & Satış","Roots Rock","12.08.1949","18.06.2017",77,9,4],
+  [10,"Steve Morse","Kalite Kontrol","Progressive","28.07.1954","29.10.2017",72,9,4],
+  [11,"Angus Young","Üretim (Heavy)","Hard Rock","31.03.1955","14.02.2018",71,8,5],
+  [12,"Eddie Van Halen","Üretim (Heavy)","Shred Master","26.01.1955","20.05.2018",71,8,5],
+  [13,"Joe Satriani","Kalite Kontrol","Instrumental","15.07.1956","01.09.2018",70,8,5],
+  [14,"Steve Vai","Kalite Kontrol","Avant-garde","06.06.1960","12.12.2018",66,7,5],
+  [15,"Gary Moore","Ar-Ge (Classic)","Blues Rock","04.04.1952","05.04.2019",74,7,4],
+  [16,"Stevie Ray Vaughan","Ar-Ge (Classic)","Texas Blues","03.10.1954","22.08.2019",72,7,5],
+  [17,"Yngwie Malmsteen","Teknik Bakım","Neoclassical","30.06.1963","01.01.2020",63,6,4],
+  [18,"James Hetfield","Üretim (Heavy)","Thrash Metal","03.08.1963","18.05.2020",63,6,4],
+  [19,"Kirk Hammett","Üretim (Heavy)","Heavy Metal","18.11.1962","10.10.2020",64,6,3],
+  [20,"Slash","Pazarlama & Satış","Hard Rock","23.07.1965","15.02.2021",61,5,5],
+  [21,"Dimebag Darrell","Üretim (Heavy)","Groove Metal","20.08.1966","30.06.2021",60,5,4],
+  [22,"John Petrucci","Kalite Kontrol","Progressive","12.07.1967","05.11.2021",59,5,5],
+  [23,"Zakk Wylde","Teknik Bakım","Heavy Metal","14.01.1967","20.02.2022",59,4,4],
+  [24,"Tom Morello","Pazarlama & Satış","Alternative","30.05.1964","14.07.2022",62,4,4],
+  [25,"Marty Friedman","Kalite Kontrol","Neo-Classical","08.12.1962","01.11.2022",64,4,5],
+  [26,"Buckethead","Teknik Bakım","Experimental","13.05.1969","25.03.2023",57,3,4],
+  [27,"John Frusciante","Pazarlama & Satış","Funk Rock","05.03.1970","09.08.2023",56,3,5],
+  [28,"Alexi Laiho","Üretim (Heavy)","Death Metal","08.04.1979","15.01.2024",47,2,4],
+  [29,"Synyster Gates","Üretim (Heavy)","Hard Rock","07.07.1981","18.06.2024",45,2,4],
+  [30,"Tosin Abasi","Kalite Kontrol","Djent Master","07.01.1983","01.02.2025",43,1,5]
+];
+let SK=null,SA=true;
+function ini(n){return n.split(' ').slice(0,2).map(p=>p[0]).join('').toUpperCase()}
+const SL={5:'M\u00fckmmel',4:'\u0130yi',3:'Orta',2:'Geli\u015fmeli',1:'Yetersiz'};
+function render(d){
+  const tb=document.getElementById('tBody');
+  document.getElementById('rCnt').innerHTML='<span>'+d.length+'</span> / '+RAW.length+' \u00e7al\u0131\u015fan g\u00f6steriliyor';
+  if(!d.length){tb.innerHTML='<tr><td colspan="9"><div class="nd"><i class="ti ti-database-off"></i>Kay\u0131t bulunamad\u0131.</div></td></tr>';return;}
+  tb.innerHTML=d.map((r,i)=>{
+    const ac=AVC[i%AVC.length];
+    const dc=DC[r[2]]||DC['default'];
+    const id=String(r[0]).padStart(3,'0');
+    return `<tr>
+      <td style="font-family:monospace;font-size:11px;color:var(--t2)">#${id}</td>
+      <td><div class="nc"><div class="av" style="background:${ac.bg};color:${ac.c}">${ini(r[1])}</div><span>${r[1]}</span></div></td>
+      <td><span class="db" style="background:${dc.bg};color:${dc.c}">${r[2]}</span></td>
+      <td style="color:var(--t2)">${r[3]}</td>
+      <td style="color:var(--t2)">${r[4]}</td>
+      <td style="color:var(--t2)">${r[5]}</td>
+      <td>${r[6]}</td>
+      <td>${r[7]} <span style="color:var(--t3);font-size:10px">y\u0131l</span></td>
+      <td><span class="pd s${r[8]}">${r[8]}</span></td>
+    </tr>`;
+  }).join('');
+}
+function ft(){
+  const idQ=document.getElementById('idSrc').value.trim().toLowerCase();
+  const nmQ=document.getElementById('nmSrc').value.trim().toLowerCase();
+  const dpQ=document.getElementById('dpFlt').value;
+  const scQ=document.getElementById('scFlt').value;
+  let f=RAW.filter(r=>{
+    if(idQ&&!String(r[0]).includes(idQ))return false;
+    if(nmQ&&!r[1].toLowerCase().includes(nmQ))return false;
+    if(dpQ&&r[2]!==dpQ)return false;
+    if(scQ&&r[8]!==parseInt(scQ))return false;
+    return true;
+  });
+  if(SK)f=sd(f);
+  render(f);
+}
+function rst(){
+  document.getElementById('idSrc').value='';
+  document.getElementById('nmSrc').value='';
+  document.getElementById('dpFlt').value='';
+  document.getElementById('scFlt').value='';
+  SK=null;SA=true;
+  document.querySelectorAll('th').forEach(t=>t.classList.remove('sorted'));
+  render(RAW);
+}
+const SM={id:0,name:1,dept:2,title:3,birth:4,start:5,age:6,tenure:7,score:8};
+function st(k){
+  SK===k?SA=!SA:(SK=k,SA=true);
+  document.querySelectorAll('th').forEach(t=>t.classList.remove('sorted'));
+  event.currentTarget.classList.add('sorted');
+  ft();
+}
+function sd(d){const idx=SM[SK];return[...d].sort((a,b)=>{let av=a[idx],bv=b[idx];if(typeof av==='string')av=av.toLowerCase();if(typeof bv==='string')bv=bv.toLowerCase();return av<bv?SA?-1:1:av>bv?SA?1:-1:0;});}
+const DCMAP={
+  'M\u00fchendislik':{bg:'rgba(79,142,247,.15)',c:'#7ab4fa'},
+  '\u0130nsan Kaynaklar\u0131':{bg:'rgba(236,72,153,.15)',c:'#f472b6'},
+  'Finans':{bg:'rgba(34,197,94,.15)',c:'#4ade80'},
+  'Pazarlama':{bg:'rgba(234,179,8,.15)',c:'#facc15'},
+  'Sat\u0131\u015f':{bg:'rgba(124,99,240,.15)',c:'#b39af5'},
+  'Operasyon':{bg:'rgba(20,184,166,.15)',c:'#2dd4bf'},
+  'Ar-Ge':{bg:'rgba(249,115,22,.15)',c:'#fb923c'},
+  'Hukuk':{bg:'rgba(148,163,184,.15)',c:'#94a3b8'}
+};
+Object.assign(DC,DCMAP);
+const depts=[...new Set(RAW.map(r=>r[2]))].sort();
+const dpSel=document.getElementById('dpFlt');
+depts.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;dpSel.appendChild(o);});
+render(RAW);
+</script>
+</body></html>
